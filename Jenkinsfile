@@ -11,7 +11,7 @@ pipeline {
         stage('Test') {
             steps {
                 echo 'Ejecutando pruebas unitarias...'
-                sh 'pipenv run pytest || echo "Sin tests unitarios definidos aún"'
+                sh 'pipenv --python python3 run pytest || echo "Sin tests unitarios definidos aún"'
             }
         }
         stage('Analyze') {
@@ -23,9 +23,9 @@ pipeline {
         stage('Dependency Management') {
             steps {
                 echo 'Instalando, auditando y actualizando dependencias con pipenv...'
-                sh 'pipenv install --deploy'
-                sh 'pipenv update'
-                sh 'pipenv graph'
+                sh 'pipenv --python python3 install'
+                sh 'pipenv --python python3 update'
+                sh 'pipenv --python python3 graph'
             }
         }
         stage('Deploy') {
